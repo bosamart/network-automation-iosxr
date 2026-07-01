@@ -1,0 +1,35 @@
+---
+# backup.yml — the declarative twin of python/backup_configs.py
+#
+# Run:  ansible-playbook playbooks/backup.yml
+#
+# Compare this to the Python script. Ansible hides the SSH loop, the error handling,
+# and the file I/O behind modules. Less code — but you give up fine control. Knowing
+# BOTH styles, and when each fits, is the point.
+#
+# Requires: ansible-galaxy collection install cisco.iosxr
+
+- name: Backup running-config from all lab devices
+  hosts: routers:isp
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: Get running-config
+      cisco.iosxr.iosxr_command:
+        commands:
+          - show running-config
+      register: run_cfg
+
+    - name: Ensure backup directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../backups/{{ '%Y-%m-%d' | strftime }}"
+        state: directory
+      delegate_to: localhost
+      run_once: true
+
+    - name: Save config to file
+      ansible.builtin.copy:
+        content: "{{ run_cfg.stdout[0] }}"
+        dest: "{{ playbook_dir }}/../backups/{{ '%Y-%m-%d' | strftime }}/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

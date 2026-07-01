@@ -1,0 +1,9 @@
+Tue Jun 27 09:14:02.118 UTC
+
+Interface                      IP-Address      Status          Protocol Vrf-Name
+Loopback0                      1.1.1.1         Up              Up       default
+GigabitEthernet0/0/0/0         10.12.0.1       Up              Up       default
+GigabitEthernet0/0/0/1         10.13.0.1       Up              Up       default
+GigabitEthernet0/0/0/2         unassigned      Shutdown        Down     default
+MgmtEth0/RP0/CPU0/0            10.0.0.11       Up              Up       default
+GigabitEthernet0/0/0/3         10.99.0.1       Down            Down     default

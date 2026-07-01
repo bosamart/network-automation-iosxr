@@ -1,0 +1,5 @@
+# Don't commit pulled configs (may contain device state) or the venv
+backups/
+python/.venv/
+__pycache__/
+*.pyc
