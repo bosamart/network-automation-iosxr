@@ -1,15 +1,113 @@
-# Automation Workspace
+# Network Automation Lab — Python/Netmiko → NAPALM → Ansible (IOS-XR)
 
-Network automation against the EVE-NG lab devices. This is **Track 2** of the
-[Learning Roadmap](../LEARNING-ROADMAP.md) — every script here automates something you first
-did by hand in a lab.
+Learn network automation the same way as every other lab in this project: **in phases, with
+verification and checkpoints** — using the EVE-NG diamond (R1–R4, IOS XRv9000) as the target.
+Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 
-> **Rule of thumb:** don't automate a task until you've done it manually and understand the
-> output. Automation amplifies understanding; it doesn't replace it.
+> **Rule of this lab:** never automate a task you haven't done by hand. Automation amplifies
+> understanding; it doesn't replace it.
 
-> **New to automation? Start with [docs/00-automation-concepts.md](docs/00-automation-concepts.md)**
-> — how scripts talk to routers, why parsing is the key idea, Python vs NAPALM vs Ansible in
-> plain language, exact beginner run steps, and a glossary. Then come back here.
+> **Completely new to this? Read [docs/00-automation-concepts.md](docs/00-automation-concepts.md)
+> first** — how scripts talk to routers (it's just SSH), why parsing is the key idea, Python vs
+> NAPALM vs Ansible in plain language, and a glossary. The phases assume you've read it.
+
+---
+
+## Phase plan
+
+| # | Phase | Needs routers? | Status |
+|---|-------|----------------|--------|
+| 0 | Environment: WSL2 + venv | No | ✅ ready below |
+| 1 | Python ladder, rungs 1–4 (`learn/`) | **No** | ✅ ready |
+| 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
+| 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
+| 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
+| 5 | Phase deployer (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) | Yes | 🟡 design done |
+| 6 | NAPALM push (build [DESIGN-napalm-push.md](DESIGN-napalm-push.md)) | Yes | 🟡 design done |
+| 7+ | Validation, monitoring tie-in, AI agents → [ROADMAP.md](ROADMAP.md) | — | 🟡 planned |
+
+Phases 0–1 need **nothing** — no EVE-NG, no venv, no libraries. Start tonight.
+
+---
+
+## Phase 0 — Environment
+
+**Goal:** a Linux shell with a project-local Python environment.
+
+Open a **WSL2 Ubuntu** terminal (not PowerShell — automation lives on Linux; see the
+[Linux lab](../Labs/Linux-for-Network-Engineers/README.md) for why):
+
+```bash
+cd "/mnt/g/Other computers/My Computer/Claude/Projects/Network-Engineering/Automation/python"
+python3 -m venv ~/venvs/netauto        # venv in Linux home (fast), code stays on G: (synced)
+source ~/venvs/netauto/bin/activate    # do this in every new terminal — prompt shows (netauto)
+pip install -r requirements.txt
+```
+
+**Verify:** `python3 -c "import netmiko; print(netmiko.__version__)"` prints a version.
+**Can I explain it?** What is a venv and what breaks without one? Why does the prompt change?
+
+## Phase 1 — The Python ladder (no routers needed)
+
+**Goal:** five ideas, one per script, each reusing the last: loop → decision → function →
+parsing → SSH. **Go to [`python/learn/`](python/learn/) and follow its README.** Type, run,
+break, fix — don't read like a book.
+
+**Verify:** you ran rungs 1–4 and answered each file's "Can I explain it?" questions.
+**Checkpoint:** in `04_parse_output.py`, what exactly turns *text* into *data you can check*?
+That one idea is the heart of everything that follows.
+
+## Phase 2 — First contact: SSH to real routers
+
+**Goal:** prove code can reach and read your lab. Prerequisite: EVE-NG mgmt network up, mgmt
+IPs known.
+
+```bash
+cp inventory.example.yaml inventory.yaml    # then edit: YOUR mgmt IPs
+python3 learn/05_ssh_one_router.py          # one router first
+python3 backup_configs.py                   # then the whole lab
+```
+
+**Verify:** `backups/<today>/` holds one `.cfg` per device with real config inside.
+**Can I explain it?** Read `backup_configs.py` top to bottom — you wrote every piece of its
+shape in Phase 1. What does the exit code (0/1) tell the *next* tool in a pipeline?
+
+## Phase 3 — Read state, make a decision
+
+**Goal:** the automation pattern that matters: pull → parse → decide.
+
+```bash
+python3 check_bgp.py
+```
+
+Run it against the BGP-Advanced lab (it expects R1–R4 + ISP-A/B). Then **break something** —
+shut a BGP neighbor — and run it again: exit code flips to 1 and names the peer.
+
+**Verify:** healthy run prints all-Established; broken run identifies exactly what you broke.
+**Can I explain it?** Why is `state_pfxrcd.isdigit()` a correct up/down test on IOS-XR? What
+happens if the TextFSM template is missing, and how would you parse manually?
+
+## Phase 4 — The same job, declaratively (Ansible)
+
+**Goal:** feel the difference between *writing steps* (Python) and *declaring outcomes*.
+
+```bash
+cd ../ansible
+ansible-galaxy collection install cisco.iosxr
+cp inventory.example.ini inventory.ini      # then edit IPs
+ansible-playbook playbooks/backup.yml
+```
+
+**Verify:** same backups as Phase 2, produced by ~30 lines of YAML instead of ~90 of Python.
+**Can I explain it?** What did Ansible hide that the Python version showed? When is hiding it
+good, and when is it dangerous?
+
+## Phase 5+ — Building the real tools
+
+From here you *build* instead of run: the *phase deployer* (wipe & rebuild any lab
+automatically — [design](DESIGN-phase-deploy.md)), the *NAPALM push* with diff-before-commit
+([design](DESIGN-napalm-push.md)), then validation gates, the fault-injection trainer, and the
+AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 
 ---
 
@@ -17,55 +115,26 @@ did by hand in a lab.
 
 ```
 Automation/
+├── docs/                  # beginner concepts guide — start here
 ├── python/
-│   ├── inventory.yaml         # Single source of truth: devices, IPs, creds (lab only!)
-│   ├── backup_configs.py      # Netmiko: pull running-config from every device
-│   ├── check_bgp.py           # Netmiko + parse: report any BGP session not Established
+│   ├── learn/             # Phase 1: the five-rung ladder
+│   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)
+│   ├── backup_configs.py  # Phase 2
+│   ├── check_bgp.py       # Phase 3
 │   └── requirements.txt
-├── ansible/
-│   ├── inventory.ini          # Ansible inventory for the lab
-│   ├── ansible.cfg
-│   └── playbooks/
-│       └── backup.yml         # Declarative version of backup_configs.py
-└── README.md
+├── ansible/               # Phase 4
+├── DESIGN-phase-deploy.md # Phase 5 blueprint
+├── DESIGN-napalm-push.md  # Phase 6 blueprint
+└── ROADMAP.md             # the whole journey, through to AI agents
 ```
 
----
-
-## Setup
-
-```bash
-cd Automation/python
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-EVE-NG management reachability: make sure your devices have a mgmt interface in a subnet your
-host can reach (the lab uses Loopback0 for control-plane, but you'll SSH to a mgmt IP — set
-that per your EVE-NG bridge). Update IPs and credentials in `python/inventory.yaml`.
-
-> **Security note:** `inventory.yaml` holds lab credentials only. Never put production
-> credentials in a file — use environment variables or a vault. This folder is for learning.
-
----
-
-## Learning order (matches the roadmap)
-
-1. **`backup_configs.py`** — read-only, lowest risk. Confirms you can reach + authenticate to
-   every device. Run it first.
-2. **`check_bgp.py`** — read state, parse it, make a decision (peer up/down). This is the
-   leap from "running commands" to "reasoning about state in code."
-3. **`ansible/playbooks/backup.yml`** — the same backup, but declarative. Compare the two
-   approaches; understand when each fits.
-4. **Next:** config push with NAPALM (generate → diff → commit), then pre/post validation.
-
----
+**Security note:** real inventories (`inventory.yaml` / `inventory.ini`) are gitignored — only
+`.example` placeholders are public. Lab creds only; production credentials never live in files.
 
 ## Why both Python and Ansible?
 
 - **Python (Netmiko/NAPALM):** maximum control, custom logic, parsing, anything ad hoc.
-- **Ansible:** declarative desired-state, idempotent, great for "make all these boxes match
-  this config." Less code, less flexibility.
+- **Ansible:** declarative desired-state, idempotent, "make all boxes match this." Less code,
+  less flexibility.
 
 Real shops use both. Learn the Python version first so Ansible's abstractions make sense.
