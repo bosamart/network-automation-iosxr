@@ -1,0 +1,27 @@
+# Copy to inventory.yaml and fill in YOUR EVE-NG management IPs.
+# inventory.yaml is gitignored — real addresses/creds never get pushed.
+
+defaults:
+  username: admin
+  password: admin        # lab only — override with env var NET_PASS
+  device_type: cisco_xr
+
+devices:
+  - name: R1
+    host: <R1-mgmt-ip>
+    role: edge-isp-a
+  - name: R2
+    host: <R2-mgmt-ip>
+    role: route-reflector
+  - name: R3
+    host: <R3-mgmt-ip>
+    role: route-reflector
+  - name: R4
+    host: <R4-mgmt-ip>
+    role: edge-isp-b
+  - name: ISP-A
+    host: <ISP-A-mgmt-ip>
+    role: external-as65100
+  - name: ISP-B
+    host: <ISP-B-mgmt-ip>
+    role: external-as65200

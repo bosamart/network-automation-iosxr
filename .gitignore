@@ -1,5 +1,32 @@
-# Don't commit pulled configs (may contain device state) or the venv
-backups/
-python/.venv/
 __pycache__/
+.venv/
 *.pyc
+
+# --- Internal working files — never publish ---
+HANDOFF.md
+
+# --- Credentials: real inventories stay local ---
+# (commit inventory.example.yaml with placeholders instead)
+python/inventory.yaml
+ansible/inventory.ini
+inventory/*.yaml
+.env
+*.key
+*.pem
+*.token
+*secret*
+*credentials*
+
+# --- Work-data safety net ---
+*telcotech*
+*ezecom*
+*cellcard*
+*metfone*
+
+# --- Junk ---
+snapshots/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
