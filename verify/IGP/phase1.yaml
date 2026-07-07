@@ -1,0 +1,28 @@
+# Phase 1 — single-area IS-IS baseline: 5 adjacencies up, every loopback reachable.
+# Programmatic version of the README's "What to look for".
+
+R1:
+  - cmd: show isis neighbors
+    expect: ["R2", "R3", "Up"]
+  - cmd: show route 4.4.4.4/32
+    expect: ["4.4.4.4/32"]
+  - cmd: ping 4.4.4.4 source 1.1.1.1
+    expect: ["Success rate is 100"]
+
+R2:
+  - cmd: show isis neighbors
+    expect: ["R1", "R3", "R4", "Up"]
+  - cmd: show route 3.3.3.3/32
+    expect: ["3.3.3.3/32"]
+
+R3:
+  - cmd: show isis neighbors
+    expect: ["R1", "R2", "R4", "Up"]
+  - cmd: show route 2.2.2.2/32
+    expect: ["2.2.2.2/32"]
+
+R4:
+  - cmd: show isis neighbors
+    expect: ["R2", "R3", "Up"]
+  - cmd: ping 1.1.1.1 source 4.4.4.4
+    expect: ["Success rate is 100"]
