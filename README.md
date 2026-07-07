@@ -24,7 +24,7 @@ Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 | 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
 | 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
 | 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
-| 5 | Phase deployer (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) | Yes | 🟡 scripts + IGP Phase 1 built, untested |
+| 5 | Phase deployer (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) — [how it works](docs/03-how-it-all-connects.md) | Yes | 🟡 scripts + IGP Phase 1 built, untested |
 | 6 | NAPALM push (build [DESIGN-napalm-push.md](DESIGN-napalm-push.md)) | Yes | 🟡 design done |
 | 7+ | Validation, monitoring tie-in, AI agents → [ROADMAP.md](ROADMAP.md) | — | 🟡 planned |
 
@@ -117,7 +117,7 @@ AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 
 ```
 Automation/
-├── docs/                  # beginner guides: 00 concepts, 01 big picture, 02 code walk-through
+├── docs/                  # guides: 00 concepts, 01 big picture, 02 code tour, 03 how it connects
 ├── python/
 │   ├── learn/             # Phase 1: the five-rung ladder
 │   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)
