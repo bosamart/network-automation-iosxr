@@ -7,6 +7,10 @@ did by hand in a lab.
 > **Rule of thumb:** don't automate a task until you've done it manually and understand the
 > output. Automation amplifies understanding; it doesn't replace it.
 
+> **New to automation? Start with [docs/00-automation-concepts.md](docs/00-automation-concepts.md)**
+> — how scripts talk to routers, why parsing is the key idea, Python vs NAPALM vs Ansible in
+> plain language, exact beginner run steps, and a glossary. Then come back here.
+
 ---
 
 ## Layout
