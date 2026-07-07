@@ -2,18 +2,20 @@
 """
 deploy_phase.py — push one lab phase to every device that has a config for it.
 
-    python3 deploy_phase.py --lab IGP --phase 1
-    python3 deploy_phase.py --lab IGP --phase 1 --devices R1,R2   # subset
+    python3 deploy_phase.py --lab IGP-Deep-Dive --phase 1
+    python3 deploy_phase.py --lab IGP-Deep-Dive --phase 1 --devices R1,R2   # subset
 
 How it works (see DESIGN-phase-deploy.md):
   - Per-phase configs live in  Automation/configs/<LAB>/<DEVICE>/phase<N>.txt
-    (the same deltas as the lab README's "► Configure" blocks, minus 'commit').
+    where <LAB> matches the folder name under Labs/ exactly (IGP-Deep-Dive,
+    SR-MPLS, ...) — so you always know where a phase came from.
+    (Files are the lab README's "► Configure" blocks, minus 'commit'.)
   - Devices come from inventory.yaml. A device with no phase file is skipped —
     that's normal (e.g. ISP nodes have no IGP phases).
   - IOS-XR candidate/commit: we push the block, then explicitly `commit`.
     On failure we `abort` so no half-applied candidate is left behind.
 
-Pair with:  verify_phase.py --lab IGP --phase 1   (run it after every deploy!)
+Pair with:  verify_phase.py --lab IGP-Deep-Dive --phase 1   (after every deploy!)
 """
 
 import argparse
@@ -71,7 +73,8 @@ def deploy_one(dev: dict, cfg_file: Path) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lab", required=True, help="lab name, e.g. IGP")
+    ap.add_argument("--lab", required=True,
+                    help="lab folder name exactly as under Labs/, e.g. IGP-Deep-Dive")
     ap.add_argument("--phase", required=True, type=int)
     ap.add_argument("--devices", help="comma-separated subset, e.g. R1,R2")
     args = ap.parse_args()

@@ -2,7 +2,9 @@
 """
 verify_phase.py — prove a deployed phase actually works.
 
-    python3 verify_phase.py --lab IGP --phase 1
+    python3 verify_phase.py --lab IGP-Deep-Dive --phase 1
+
+<LAB> matches the folder name under Labs/ exactly (IGP-Deep-Dive, SR-MPLS, ...).
 
 Checks live in  Automation/verify/<LAB>/phase<N>.yaml — the programmatic version
 of each phase's "What to look for". Format per device:
