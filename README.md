@@ -117,7 +117,7 @@ AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 
 ```
 Automation/
-├── docs/                  # beginner concepts guide — start here
+├── docs/                  # beginner guides: 00 concepts, 01 big picture, 02 code walk-through
 ├── python/
 │   ├── learn/             # Phase 1: the five-rung ladder
 │   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)
