@@ -9,7 +9,9 @@ Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 
 > **Completely new to this? Read [docs/00-automation-concepts.md](docs/00-automation-concepts.md)
 > first** — how scripts talk to routers (it's just SSH), why parsing is the key idea, Python vs
-> NAPALM vs Ansible in plain language, and a glossary. The phases assume you've read it.
+> NAPALM vs Ansible in plain language, and a glossary. Then
+> **[docs/01-production-big-picture.md](docs/01-production-big-picture.md)** — the full road in
+> one story, how a real production change works end-to-end, and the honest tool map.
 
 ---
 
