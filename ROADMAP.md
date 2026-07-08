@@ -32,7 +32,7 @@ parsing → safe pushes → desired state → proof → agents on top.**
   one parser, one "expected vs actual" report.
 - **Checkpoint:** explain what TextFSM does that a regex one-liner doesn't, and when a getter
   (NAPALM) beats both.
-- **Telcotech tie-in:** the same pattern reads real `show` output pasted from work — parsing is
+- **Work tie-in:** the same pattern reads real `show` output pasted from work — parsing is
   the first skill that pays off on day shifts.
 
 ## Stage 2 — Netmiko phase deployer (build DESIGN-phase-deploy.md)
@@ -92,8 +92,8 @@ on purpose.*
 
 - Export what `check_*.py` collects to **Prometheus** (textfile exporter or a tiny HTTP
   exporter) → **Grafana** dashboard: peer state, interface errors, route counts.
-- Directly transferable: Grafana is Telcotech's stack — build the lab version of the dashboards
-  you watch at work.
+- Directly transferable: Grafana is a common carrier/NOC monitoring stack — build the lab version
+  of the dashboards you watch at work.
 - This graduates into its own lab under `Labs/` (SNMP → gNMI telemetry) when ready.
 
 ## Stage 7 — AI agent layer (the destination)

@@ -20,11 +20,9 @@ configs/*/base/*.txt
 *secret*
 *credentials*
 
-# --- Work-data safety net ---
-*telcotech*
-*ezecom*
-*cellcard*
-*metfone*
+# --- Work-data safety net (real employer/customer names never get pushed) ---
+*work-notes*
+*internal*
 
 # --- Junk ---
 snapshots/

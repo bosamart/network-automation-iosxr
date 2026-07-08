@@ -68,8 +68,8 @@ Two modes, both reusing the verify YAMLs where possible:
 - **Snapshot mode** — `validate.py snapshot R1 --tag pre` dumps getters
   (`get_interfaces`, `get_bgp_neighbors`, `get_route_to` for the four loopbacks) to
   `snapshots/R1-pre.json`. Run again with `--tag post`, then `validate.py diff R1` shows what the
-  change actually did: sessions that flapped, routes that moved. This is the habit that matters at
-  Telcotech — snapshot before every change window.
+  change actually did: sessions that flapped, routes that moved. This is the habit that matters
+  at any production NOC — snapshot before every change window.
 - **Assert mode** — reads the same `verify/<lab>/phaseN.yaml` as `verify_phase.py`, but checks
   structured getter output instead of grepping raw text where a getter exists (e.g. BGP state ==
   "Established" from a dict, not a substring).

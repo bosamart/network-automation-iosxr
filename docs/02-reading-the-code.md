@@ -85,7 +85,7 @@ doesn't stop the other forty-nine.
 out_file.write_text(running)
 ```
 
-Save the string to `backups/2026-07-07/R1.cfg`. That's it — a backup is just command output
+Save the string to `backups/<today's-date>/R1.cfg`. That's it — a backup is just command output
 written to a dated file.
 
 ### `main()` — the plot
