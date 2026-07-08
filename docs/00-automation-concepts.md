@@ -161,4 +161,5 @@ signature.
 ---
 
 **Next:** [README](../README.md) for the layout, then `python/learn/` if the scripts feel
-dense, then the [ROADMAP](../ROADMAP.md) for where this all goes.
+dense, then the [ROADMAP](../ROADMAP.md) for where this all goes. New to Claude Code itself
+(not just Python)? [04-using-claude-code.md](04-using-claude-code.md) covers that separately.

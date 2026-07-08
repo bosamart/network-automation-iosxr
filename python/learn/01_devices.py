@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
+# ^ Not Python code — a note to Linux telling it which program runs this file.
+#   You'll still type `python3 01_devices.py`, so you can ignore this line.
 """
 RUNG 1 — a list of devices, and a loop over it.
+
+(This triple-quoted block is a "docstring" — a comment that spans multiple
+lines. Python ignores it when running; it's there for the human reading.)
 
 Goal of this rung: stop thinking of "variable / list / loop" as separate
 textbook topics. Here they do ONE real job: hold your routers and walk them.

@@ -59,6 +59,11 @@ def main():
 
 
 if __name__ == "__main__":
+    # Python sets a hidden variable, __name__, to "__main__" only when you RUN
+    # this file directly (python3 04_parse_output.py) — not when another file
+    # imports it. That's exactly how rung 5 reuses find_down_interfaces()
+    # without also re-running this file's main(). Every real script here
+    # (backup_configs.py, check_bgp.py) ends with this same line.
     main()
 
 # ---------------------------------------------------------------------------

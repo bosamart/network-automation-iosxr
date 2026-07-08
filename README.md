@@ -12,6 +12,10 @@ Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 > NAPALM vs Ansible in plain language, and a glossary. Then
 > **[docs/01-production-big-picture.md](docs/01-production-big-picture.md)** — the full road in
 > one story, how a real production change works end-to-end, and the honest tool map.
+>
+> **First time using Claude Code itself?** Read
+> **[docs/04-using-claude-code.md](docs/04-using-claude-code.md)** — what it is, how this repo's
+> WSL → G: → GitHub sync actually works, and how to work with it well.
 
 ---
 
@@ -117,7 +121,8 @@ AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 
 ```
 Automation/
-├── docs/                  # guides: 00 concepts, 01 big picture, 02 code tour, 03 how it connects
+├── docs/                  # guides: 00 concepts, 01 big picture, 02 code tour, 03 how it connects,
+│                           #        04 using Claude Code itself
 ├── python/
 │   ├── learn/             # Phase 1: the five-rung ladder
 │   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)
