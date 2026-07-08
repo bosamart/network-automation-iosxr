@@ -134,3 +134,8 @@ pedagogical point.
 
 If you can answer all five out loud, you understand this system better than most people who
 use automation tools daily.
+
+**Want the formal version of this same system?** See
+[08-high-level-design.md](08-high-level-design.md) and
+[09-low-level-design.md](09-low-level-design.md) — the HLD/LLD-style reference documents, same
+content, structured the way a real design doc would be.
