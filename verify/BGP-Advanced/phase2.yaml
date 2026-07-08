@@ -1,0 +1,35 @@
+# Phase 2 — eBGP to both ISPs up, iBGP full mesh up, our aggregate (172.16.0.0/16)
+# seen at both ISPs, 8.8.8.0/24 (dual-homed) seen on all core routers.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+# "expect_absent" on the down-state words is this project's stand-in for check_bgp.py's
+# isdigit() test — verify_phase.py only does substring checks, not numeric parsing.
+
+R1:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+  - cmd: show route 8.8.8.0/24
+    expect: ["8.8.8.0/24"]
+
+R2:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+
+R3:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+
+R4:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+  - cmd: show route 8.8.8.0/24
+    expect: ["8.8.8.0/24"]
+
+ISP-A:
+  - cmd: show bgp 172.16.0.0/16
+    expect: ["172.16.0.0/16"]
+
+ISP-B:
+  - cmd: show bgp 172.16.0.0/16
+    expect: ["172.16.0.0/16"]

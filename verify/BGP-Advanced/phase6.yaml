@@ -1,0 +1,19 @@
+# Phase 6 — inbound allow-list + max-prefix in place on both edges. The failover
+# test itself (shut R1's eBGP link, watch 8.8.8.0/24 move to ISP-B) is a manual,
+# hands-on exercise, not something this static verify checks — see the README's
+# "Failover test" section and docs/05-testing-igp-deploy.md.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+  - cmd: show running-config router bgp
+    expect: ["maximum-prefix 1000 80"]
+
+R4:
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+  - cmd: show running-config router bgp
+    expect: ["maximum-prefix 1000 80"]

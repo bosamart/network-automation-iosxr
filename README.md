@@ -34,7 +34,7 @@ it. Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 | 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
 | 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
 | 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
-| 5 | Phase deployer — a script that pastes a whole lab phase for you (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) — [how it works](docs/03-how-it-all-connects.md), [step-by-step test guide](docs/05-testing-igp-deploy.md) | Yes | 🟡 all 5 IGP-Deep-Dive phases built (configs + verify), untested against real routers |
+| 5 | Phase deployer — a script that pastes a whole lab phase for you (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) — [how it works](docs/03-how-it-all-connects.md), test guides: [IGP-Deep-Dive](docs/05-testing-igp-deploy.md), [BGP-Advanced](docs/06-testing-bgp-advanced.md) | Yes | 🟡 IGP-Deep-Dive (5 phases) and BGP-Advanced (6 phases) both built, untested against real routers |
 | 6 | NAPALM push — same idea, but shows you the diff *before* it commits anything (build [DESIGN-napalm-push.md](DESIGN-napalm-push.md)) | Yes | 🟡 design done |
 | 7+ | Validation, monitoring tie-in, AI agents → [ROADMAP.md](ROADMAP.md) | — | 🟡 planned |
 
@@ -135,7 +135,7 @@ AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 ```
 Automation/
 ├── docs/                  # guides: 00 concepts, 01 big picture, 02 code tour, 03 how it connects,
-│                           #        04 using Claude Code itself, 05 testing the IGP deployer
+│                           #        04 using Claude Code itself, 05/06 testing IGP-Deep-Dive/BGP-Advanced
 ├── python/
 │   ├── learn/             # Phase 1: the five-rung ladder
 │   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)

@@ -1,0 +1,1 @@
+clear bgp ipv4 unicast 100.64.1.2 soft in

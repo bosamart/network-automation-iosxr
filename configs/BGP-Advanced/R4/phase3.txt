@@ -1,0 +1,3 @@
+router bgp 65000
+ no neighbor 1.1.1.1
+!

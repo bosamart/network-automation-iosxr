@@ -1,0 +1,16 @@
+# Phase 4 — local-preference 200 on ISP-A-learned routes makes the whole AS prefer
+# ISP-A for 8.8.8.0/24, even on R4 which is physically attached to ISP-B.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+# Exact local-preference wording in `show bgp ... detail` varies by XR release; if
+# "200" alone is too weak a check once you see real output, tighten it to the full
+# line (e.g. "Local Preference: 200") — see docs/05-testing-igp-deploy.md's approach.
+
+R1:
+  - cmd: show bgp 8.8.8.0/24 detail
+    expect: ["200"]
+
+R4:
+  - cmd: show bgp 8.8.8.0/24 detail
+    expect: ["200"]

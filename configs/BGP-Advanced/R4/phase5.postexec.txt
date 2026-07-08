@@ -1,0 +1,2 @@
+clear bgp ipv4 unicast 100.64.2.2 soft in
+clear bgp ipv4 unicast 100.64.2.2 soft out

@@ -1,0 +1,9 @@
+route-policy ISP-A-IN
+  if destination in OUR-AGGREGATE then
+    drop
+  else
+    set local-preference 200
+    pass
+  endif
+end-policy
+!

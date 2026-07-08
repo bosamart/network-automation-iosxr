@@ -1,0 +1,19 @@
+# Phase 5 — ISP-B sees our aggregate with a prepended AS-path (65000 65000 65000);
+# ISP-A still sees the short path (65000). Community tags visible on learned routes.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+ISP-B:
+  - cmd: show bgp 172.16.0.0/16
+    expect: ["65000 65000 65000"]
+
+ISP-A:
+  - cmd: show bgp 172.16.0.0/16
+    expect: ["172.16.0.0/16"]
+
+R1:
+  - cmd: show bgp 8.8.8.0/24 detail
+    expect: ["65000:100"]
+  - cmd: show bgp community 65000:100
+    expect: ["8.8.8.0/24"]

@@ -1,0 +1,33 @@
+# Phase 3 — full mesh migrated to route reflectors (R2, R3); R1/R4 clients still
+# learn every route via the RRs; originator-id/cluster-list present on reflected routes.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+#
+# KNOWN CAVEAT: the README's paste order for this phase is R2/R3 first (promote to
+# RR), THEN R1/R4 (drop the old mesh session) — deploying by hand in that order avoids
+# a brief redundancy gap while you watch it happen. deploy_phase.py pushes devices in
+# inventory.yaml order instead (usually R1,R2,R3,R4), not that specific sequence. Final
+# state converges the same either way (each device's config is independent), so this
+# doesn't break correctness — but don't be alarmed by a transient blip if you watch
+# `show bgp` mid-deploy.
+
+R1:
+  - cmd: show bgp 8.8.8.0/24
+    expect: ["8.8.8.0/24"]
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+
+R4:
+  - cmd: show bgp 8.8.8.0/24
+    expect: ["8.8.8.0/24"]
+  - cmd: show bgp ipv4 unicast summary
+    expect_absent: ["Idle", "Active", "Connect"]
+
+R2:
+  - cmd: show bgp 8.8.8.0/24 detail
+    expect: ["Originator", "Cluster"]
+
+R3:
+  - cmd: show bgp 8.8.8.0/24 detail
+    expect: ["Originator", "Cluster"]

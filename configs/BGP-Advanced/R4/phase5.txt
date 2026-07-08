@@ -1,0 +1,19 @@
+route-policy ISP-B-IN
+  if destination in OUR-AGGREGATE then
+    drop
+  else
+    set local-preference 100
+    set community (65000:200) additive
+    pass
+  endif
+end-policy
+!
+route-policy ISP-B-OUT
+  if destination in OUR-AGGREGATE then
+    prepend as-path 65000 2
+    pass
+  else
+    drop
+  endif
+end-policy
+!

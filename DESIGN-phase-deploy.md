@@ -5,11 +5,14 @@ device, `commit`, verify, then move to the next phase. First target: **IGP-Deep-
 tool-swappable — the inventory, split configs, and verify files stay identical whether the runner is
 Netmiko, NAPALM, or Ansible.
 
-Status: **built** — `deploy_phase.py` + `verify_phase.py` exist under `python/`, with all 5
-IGP-Deep-Dive phases' configs/checks in place. Not yet run against real routers (waiting on
-EVE-NG mgmt reachability) — see
-[docs/05-testing-igp-deploy.md](docs/05-testing-igp-deploy.md) for the test plan. The layout
-below reflects what was actually built, not the original sketch.
+Status: **built** — `deploy_phase.py` + `verify_phase.py` exist under `python/`, with all
+IGP-Deep-Dive (5 phases) and BGP-Advanced (6 phases) configs/checks in place. Not yet run against
+real routers (waiting on EVE-NG mgmt reachability) — see
+[docs/05-testing-igp-deploy.md](docs/05-testing-igp-deploy.md) and
+[docs/06-testing-bgp-advanced.md](docs/06-testing-bgp-advanced.md) for the test plans. The layout
+below reflects what was actually built, not the original sketch. `deploy_phase.py` also gained an
+optional `phase<N>.postexec.txt` per device (EXEC-mode commands run right after commit, e.g.
+`clear bgp ... soft in`) — BGP-Advanced Phases 4–6 need it; IGP-Deep-Dive doesn't use it.
 
 ---
 

@@ -1,0 +1,25 @@
+# Phase 1 — IS-IS underlay: adjacencies up on every core link, all four
+# core loopbacks reachable. ISPs are NOT in the IGP (eBGP only, from Phase 2).
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show route isis
+    expect: ["4.4.4.4/32"]
+
+R2:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+
+R3:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+
+R4:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show route isis
+    expect: ["1.1.1.1/32"]

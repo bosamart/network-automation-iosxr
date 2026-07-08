@@ -1,0 +1,31 @@
+route-policy PASS
+  pass
+end-policy
+!
+router static
+ address-family ipv4 unicast
+  8.8.8.0/24 Null0
+  203.0.113.0/24 Null0
+ !
+!
+interface Loopback0
+ ipv4 address 100.100.100.100 255.255.255.255
+!
+interface GigabitEthernet0/0/0/0
+ ipv4 address 100.64.1.2 255.255.255.252
+!
+router bgp 65100
+ bgp router-id 100.100.100.100
+ address-family ipv4 unicast
+  network 8.8.8.0/24
+  network 203.0.113.0/24
+ !
+ neighbor 100.64.1.1
+  remote-as 65000
+  description eBGP-to-R1-AS65000
+  address-family ipv4 unicast
+   route-policy PASS in
+   route-policy PASS out
+  !
+ !
+!

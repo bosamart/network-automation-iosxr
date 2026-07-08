@@ -1,0 +1,24 @@
+prefix-set ISP-B-ALLOWED-IN
+  8.8.8.0/24,
+  198.51.100.0/24
+end-set
+!
+route-policy ISP-B-IN
+  if destination in OUR-AGGREGATE then
+    drop
+  elseif destination in ISP-B-ALLOWED-IN then
+    set local-preference 100
+    set community (65000:200) additive
+    pass
+  else
+    drop
+  endif
+end-policy
+!
+router bgp 65000
+ neighbor 100.64.2.2
+  address-family ipv4 unicast
+   maximum-prefix 1000 80
+  !
+ !
+!

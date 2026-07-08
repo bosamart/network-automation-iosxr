@@ -1,0 +1,59 @@
+interface GigabitEthernet0/0/0/0
+ ipv4 address 100.64.1.1 255.255.255.252
+!
+prefix-set OUR-AGGREGATE
+  172.16.0.0/16
+end-set
+!
+route-policy ISP-A-IN
+  pass
+end-policy
+!
+route-policy ISP-A-OUT
+  if destination in OUR-AGGREGATE then
+    pass
+  else
+    drop
+  endif
+end-policy
+!
+router static
+ address-family ipv4 unicast
+  172.16.0.0/16 Null0
+ !
+!
+router bgp 65000
+ bgp router-id 1.1.1.1
+ address-family ipv4 unicast
+  network 172.16.0.0/16
+ !
+ neighbor 100.64.1.2
+  remote-as 65100
+  description eBGP-to-ISP-A
+  address-family ipv4 unicast
+   route-policy ISP-A-IN in
+   route-policy ISP-A-OUT out
+  !
+ !
+ neighbor 2.2.2.2
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+ !
+ neighbor 3.3.3.3
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+ !
+ neighbor 4.4.4.4
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+ !
+!
