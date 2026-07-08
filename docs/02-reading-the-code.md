@@ -201,3 +201,7 @@ Then re-read the two scripts above — you'll recognize every part: 01's loop is
 
 **When you get home:** don't start here. Start at `learn/01_devices.py`, and only re-open this
 tour when you reach the real scripts. Reading prepares recognition; running builds the skill.
+
+**Want the general method, not just these two scripts?** See
+[07-how-to-read-code.md](07-how-to-read-code.md) — the reusable six-question checklist this tour
+was built from, meant to work on any script, including ones you haven't seen yet.

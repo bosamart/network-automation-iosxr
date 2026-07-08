@@ -135,7 +135,8 @@ AI-agent layer. The full route: **[ROADMAP.md](ROADMAP.md)**.
 ```
 Automation/
 ├── docs/                  # guides: 00 concepts, 01 big picture, 02 code tour, 03 how it connects,
-│                           #        04 using Claude Code itself, 05/06 testing IGP-Deep-Dive/BGP-Advanced
+│                           #        04 using Claude Code itself, 05/06 testing IGP-Deep-Dive/BGP-Advanced,
+│                           #        07 how to read any code (general method)
 ├── python/
 │   ├── learn/             # Phase 1: the five-rung ladder
 │   ├── inventory.example.yaml   # copy → inventory.yaml (gitignored, real IPs stay local)
