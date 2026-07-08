@@ -1,21 +1,27 @@
 # Network Automation Lab — Python/Netmiko → NAPALM → Ansible (IOS-XR)
 
-Learn network automation the same way as every other lab in this project: **in phases, with
-verification and checkpoints** — using the EVE-NG diamond (R1–R4, IOS XRv9000) as the target.
-Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
+**What this is, in one sentence:** small Python and Ansible scripts that log into the same lab
+routers you already configure by hand, read their state, and (later) change it — so you learn
+*network automation* the same hands-on way you learned routing: build it, run it, break it, fix
+it. Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 
-> **Rule of this lab:** never automate a task you haven't done by hand. Automation amplifies
-> understanding; it doesn't replace it.
+> **The one rule that matters:** never automate a task you haven't done by hand first. If you've
+> never typed `show bgp summary` and read the result yourself, a script that does it for you
+> will teach you nothing — and you won't know when it's lying to you.
 
-> **Completely new to this? Read [docs/00-automation-concepts.md](docs/00-automation-concepts.md)
-> first** — how scripts talk to routers (it's just SSH), why parsing is the key idea, Python vs
-> NAPALM vs Ansible in plain language, and a glossary. Then
-> **[docs/01-production-big-picture.md](docs/01-production-big-picture.md)** — the full road in
-> one story, how a real production change works end-to-end, and the honest tool map.
->
-> **First time using Claude Code itself?** Read
-> **[docs/04-using-claude-code.md](docs/04-using-claude-code.md)** — what it is, how this repo's
-> WSL → G: → GitHub sync actually works, and how to work with it well.
+## New here? Start in this order
+
+1. **[docs/00-automation-concepts.md](docs/00-automation-concepts.md)** — zero assumed
+   background. What a script actually does when it "talks to a router" (it's just SSH), why
+   *parsing* is the one idea everything else builds on, and a glossary for every term you'll hit.
+2. **[docs/04-using-claude-code.md](docs/04-using-claude-code.md)** — first time using Claude
+   Code itself (not just Python)? This explains what it is, how it can run your scripts for you,
+   and how this project's WSL → Google Drive → GitHub setup fits together.
+3. **[docs/01-production-big-picture.md](docs/01-production-big-picture.md)** — once the basics
+   click, this is the "why does any of this matter" story: how a real ISP pushes a change safely,
+   end to end.
+4. Then come back here and start at **Phase 0** below. Everything is ordered so each phase only
+   needs what the phase before it taught you — nothing is assumed you haven't already built.
 
 ---
 
@@ -28,11 +34,12 @@ Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 | 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
 | 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
 | 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
-| 5 | Phase deployer (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) — [how it works](docs/03-how-it-all-connects.md) | Yes | 🟡 scripts + IGP Phase 1 built, untested |
-| 6 | NAPALM push (build [DESIGN-napalm-push.md](DESIGN-napalm-push.md)) | Yes | 🟡 design done |
+| 5 | Phase deployer — a script that pastes a whole lab phase for you (build [DESIGN-phase-deploy.md](DESIGN-phase-deploy.md)) — [how it works](docs/03-how-it-all-connects.md) | Yes | 🟡 scripts + IGP Phase 1 built, untested |
+| 6 | NAPALM push — same idea, but shows you the diff *before* it commits anything (build [DESIGN-napalm-push.md](DESIGN-napalm-push.md)) | Yes | 🟡 design done |
 | 7+ | Validation, monitoring tie-in, AI agents → [ROADMAP.md](ROADMAP.md) | — | 🟡 planned |
 
 Phases 0–1 need **nothing** — no EVE-NG, no venv, no libraries. Start tonight.
+Don't worry about phases 5–7 yet — they'll make much more sense once 0–4 are behind you.
 
 ---
 
@@ -141,7 +148,8 @@ Automation/
 ## Why both Python and Ansible?
 
 - **Python (Netmiko/NAPALM):** maximum control, custom logic, parsing, anything ad hoc.
-- **Ansible:** declarative desired-state, idempotent, "make all boxes match this." Less code,
-  less flexibility.
+- **Ansible:** declarative desired-state — "make all boxes match this" — and **idempotent**
+  (running it twice changes nothing the second time, because the boxes already match). Less
+  code, less flexibility.
 
 Real shops use both. Learn the Python version first so Ansible's abstractions make sense.
