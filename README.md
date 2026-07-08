@@ -23,8 +23,8 @@ Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 
 | # | Phase | Needs routers? | Status |
 |---|-------|----------------|--------|
-| 0 | Environment: WSL2 + venv | No | ✅ ready below |
-| 1 | Python ladder, rungs 1–4 (`learn/`) | **No** | ✅ ready |
+| 0 | Environment: WSL2 + venv | No | ✅ done — venv verified, `netmiko 4.7.0` installed (2026-07-08) |
+| 1 | Python ladder, rungs 1–4 (`learn/`) | **No** | 🟡 in progress — rung 1 (`01_devices.py`) run and understood; rungs 2–4 next |
 | 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
 | 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
 | 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
