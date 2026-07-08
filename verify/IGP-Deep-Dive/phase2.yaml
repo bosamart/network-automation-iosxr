@@ -1,0 +1,28 @@
+# Phase 2 — wide metrics in use; every link cost 10; loopbacks still reachable.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show isis database detail
+    expect: ["Metric: 10"]
+  - cmd: show route 4.4.4.4
+    expect: ["4.4.4.4/32"]
+
+R2:
+  - cmd: show isis database detail
+    expect: ["Metric: 10"]
+  - cmd: show route 3.3.3.3
+    expect: ["3.3.3.3/32"]
+
+R3:
+  - cmd: show isis database detail
+    expect: ["Metric: 10"]
+  - cmd: show route 2.2.2.2
+    expect: ["2.2.2.2/32"]
+
+R4:
+  - cmd: show isis database detail
+    expect: ["Metric: 10"]
+  - cmd: show route 1.1.1.1
+    expect: ["1.1.1.1/32"]

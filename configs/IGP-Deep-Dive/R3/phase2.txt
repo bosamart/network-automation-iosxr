@@ -1,0 +1,20 @@
+router isis CORE
+ address-family ipv4 unicast
+  metric-style wide
+ !
+ interface GigabitEthernet0/0/0/0
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/2
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/4
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+!

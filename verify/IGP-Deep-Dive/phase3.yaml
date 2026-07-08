@@ -1,0 +1,30 @@
+# Phase 3 — R1 is L1-only with a default route (no specific 4.4.4.4/32 yet);
+# R2/R3 are L1-2 boundaries; R4 sits in its own area 49.0002.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show route isis
+    expect: ["0.0.0.0/0"]
+    expect_absent: ["4.4.4.4/32"]
+
+R2:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show isis database level-2
+    expect: ["49.0002"]
+
+R3:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show isis database level-2
+    expect: ["49.0002"]
+
+R4:
+  - cmd: show isis neighbors
+    expect: ["Up"]
+  - cmd: show isis database level-2
+    expect: ["49.0001"]

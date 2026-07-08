@@ -1,0 +1,38 @@
+key chain ISIS-KEY
+ key 1
+  key-string cisco123
+  cryptographic-algorithm HMAC-MD5
+ !
+!
+router isis CORE
+ lsp-password keychain ISIS-KEY level 1
+ lsp-password keychain ISIS-KEY level 2
+ address-family ipv4 unicast
+  spf-interval maximum-wait 5000 initial-wait 50 secondary-wait 200
+  lsp-gen-interval maximum-wait 5000 initial-wait 50 secondary-wait 200
+ !
+ interface GigabitEthernet0/0/0/0
+  bfd fast-detect ipv4
+  bfd minimum-interval 50
+  bfd multiplier 3
+  address-family ipv4 unicast
+   fast-reroute per-prefix
+  !
+ !
+ interface GigabitEthernet0/0/0/2
+  bfd fast-detect ipv4
+  bfd minimum-interval 50
+  bfd multiplier 3
+  address-family ipv4 unicast
+   fast-reroute per-prefix
+  !
+ !
+ interface GigabitEthernet0/0/0/4
+  bfd fast-detect ipv4
+  bfd minimum-interval 50
+  bfd multiplier 3
+  address-family ipv4 unicast
+   fast-reroute per-prefix
+  !
+ !
+!

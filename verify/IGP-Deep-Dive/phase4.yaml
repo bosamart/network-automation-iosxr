@@ -1,0 +1,20 @@
+# Phase 4 — 4.4.4.4/32 leaked into L1; R1 now has the specific route, not just
+# the default. Only R2/R3 change, but the effect is checked on R1 too — deploy
+# and verify don't have to touch the same devices.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show route 4.4.4.4
+    expect: ["4.4.4.4/32"]
+  - cmd: show route isis
+    expect: ["4.4.4.4/32"]
+
+R2:
+  - cmd: show running-config router isis
+    expect: ["propagate level 2 into level 1"]
+
+R3:
+  - cmd: show running-config router isis
+    expect: ["propagate level 2 into level 1"]

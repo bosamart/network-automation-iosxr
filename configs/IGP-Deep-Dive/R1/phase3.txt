@@ -1,0 +1,9 @@
+router isis CORE
+ is-type level-1
+ interface GigabitEthernet0/0/0/1
+  circuit-type level-1
+ !
+ interface GigabitEthernet0/0/0/3
+  circuit-type level-1
+ !
+!

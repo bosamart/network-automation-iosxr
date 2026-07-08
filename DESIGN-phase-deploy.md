@@ -5,9 +5,11 @@ device, `commit`, verify, then move to the next phase. First target: **IGP-Deep-
 tool-swappable — the inventory, split configs, and verify files stay identical whether the runner is
 Netmiko, NAPALM, or Ansible.
 
-Status: **built** — `deploy_phase.py` + `verify_phase.py` exist under `python/`, with IGP-Deep-Dive
-Phase 1 configs/checks in place. Not yet run against real routers (waiting on EVE-NG mgmt
-reachability). The layout below reflects what was actually built, not the original sketch.
+Status: **built** — `deploy_phase.py` + `verify_phase.py` exist under `python/`, with all 5
+IGP-Deep-Dive phases' configs/checks in place. Not yet run against real routers (waiting on
+EVE-NG mgmt reachability) — see
+[docs/05-testing-igp-deploy.md](docs/05-testing-igp-deploy.md) for the test plan. The layout
+below reflects what was actually built, not the original sketch.
 
 ---
 

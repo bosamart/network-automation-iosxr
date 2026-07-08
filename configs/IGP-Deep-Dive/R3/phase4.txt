@@ -1,0 +1,17 @@
+prefix-set LEAKED-FROM-L2
+  4.4.4.4/32
+end-set
+!
+route-policy LEAK-L2-TO-L1
+  if destination in LEAKED-FROM-L2 then
+    pass
+  else
+    drop
+  endif
+end-policy
+!
+router isis CORE
+ address-family ipv4 unicast
+  propagate level 2 into level 1 route-policy LEAK-L2-TO-L1
+ !
+!

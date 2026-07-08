@@ -1,0 +1,28 @@
+# Phase 5 — BFD sessions up, LFA protection active, LSP authentication in place.
+# Programmatic version of the README's "What to look for".
+# NOTE: substrings are best-effort from the README's expected output — first real
+# run may need small tweaks once you see actual XR text (normal, see ROADMAP Stage 1).
+
+R1:
+  - cmd: show bfd session
+    expect: ["Up"]
+  - cmd: show isis interface
+    expect: ["Auth"]
+
+R2:
+  - cmd: show bfd session
+    expect: ["Up"]
+  - cmd: show isis interface
+    expect: ["Auth"]
+
+R3:
+  - cmd: show bfd session
+    expect: ["Up"]
+  - cmd: show isis interface
+    expect: ["Auth"]
+
+R4:
+  - cmd: show bfd session
+    expect: ["Up"]
+  - cmd: show isis interface
+    expect: ["Auth"]

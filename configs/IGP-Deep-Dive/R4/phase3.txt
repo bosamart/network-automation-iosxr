@@ -1,0 +1,11 @@
+router isis CORE
+ no net 49.0001.0000.0000.0004.00
+ net 49.0002.0000.0000.0004.00
+ is-type level-1-2
+ interface GigabitEthernet0/0/0/2
+  circuit-type level-2-only
+ !
+ interface GigabitEthernet0/0/0/3
+  circuit-type level-2-only
+ !
+!
