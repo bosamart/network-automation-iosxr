@@ -10,6 +10,9 @@ HANDOFF.md
 python/inventory.yaml
 ansible/inventory.ini
 inventory/*.yaml
+
+# real per-device base configs for wipe_lab.py (mgmt IPs/secrets) — keep only base/README.md public
+configs/*/base/*.txt
 .env
 *.key
 *.pem

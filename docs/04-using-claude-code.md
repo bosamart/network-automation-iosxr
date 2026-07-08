@@ -9,54 +9,51 @@ with it well. Read once before your next session; it'll make everything else cli
 ## What Claude Code actually is
 
 Not a chatbot in a browser tab. It's a program that runs **inside your terminal**, in the same
-WSL2 Ubuntu shell where you'd normally type `python3` or `ssh`. The difference: you type in
-plain English, and it can *actually do things* — read files, edit them, run your scripts, check
-the output, and react to what it sees. When you type `claude` in a terminal, you're starting a
-conversation with something that has hands on your keyboard, not just an opinion.
+shell where you'd normally type `python3` or `ssh`. The difference: you type in plain English,
+and it can *actually do things* — read files, edit them, run your scripts, check the output, and
+react to what it sees. When you type `claude` in a terminal, you're starting a conversation with
+something that has hands on your keyboard, not just an opinion.
 
-That's why it could run `python3 01_devices.py` for you a moment ago and show you the real
-output — it's not describing what the script *would* do, it ran it.
+So when you ask it to run `python3 01_devices.py`, it shows you the *real* output — it's not
+describing what the script *would* do, it actually ran it.
 
 ---
 
-## The setup you're actually working in
+## Where your code actually lives
 
-This project has **three copies** of the same folder, and knowing which is which stops 90% of
-confusion:
+Keep this simple mental model, whatever your exact setup ends up being:
 
 ```
-G: drive (Google Drive)          →  the "master" copy. Desktop Claude app (Cowork) reads here.
-        │  rsync (one-way, G: → WSL)
+Your local clone (WSL/Linux, or macOS/Linux directly)
+        │   this is where YOU and Claude Code actually work: edit, run, test
+        │   git add / git commit / git push
         ▼
-~/network-engineering (WSL)      →  where YOU and Claude Code actually work, run scripts, test
-        │  rsync (one-way, WSL → G:, Automation/ folder only)
-        ▼
-G: drive again                   →  Automation/ changes flow back so Google Drive backs them up
-        │  git push
-        ▼
-GitHub (bosamart/network-automation-iosxr)  →  the public record, your portfolio
+GitHub  →  the public record — your portfolio, and how others (or future-you) see the work
 ```
 
-**Why WSL and not just Windows?** Python, Netmiko, and git run better on Linux than on Windows
-directly — WSL2 gives you a real Linux environment without leaving your Windows PC. This is also
-why the [Linux lab](../../Labs/Linux-for-Network-Engineers/README.md) exists as its own topic.
+If you're on Windows, doing the actual work inside **WSL2** (Windows Subsystem for Linux) rather
+than native Windows is worth setting up — Python, Netmiko, and git all run more smoothly on
+Linux. See the [Linux lab](../../Labs/Linux-for-Network-Engineers/README.md) for why and how.
+Some setups add a cloud-synced folder (Google Drive, OneDrive, etc.) as a backup layer between
+your local clone and GitHub — if you do that, keep the sync **one-directional** for any folder
+you're actively editing, or you'll end up fighting yourself over which copy is current.
 
-**You don't need to manage this by hand.** Ask Claude Code "sync Automation to GitHub" and it
-runs the rsync + git commands — but it will *always* show you what changed and ask before
-pushing anything public. That's not extra caution for your benefit only; it's how every serious
-engineer works.
+**You don't need to manage git by hand if you don't want to.** Ask Claude Code "commit this and
+show me what changed" and it runs the commands — but it will *always* show you the diff and ask
+before pushing anything public. That's not extra caution for your benefit only; it's how every
+serious engineer works, human or AI.
 
 ---
 
 ## How a session actually goes
 
-1. Open a WSL terminal, `cd ~/network-engineering`, type `claude`.
+1. Open a terminal, `cd` into your clone of this repo, type `claude`.
 2. Say what you want in plain language: "let's continue the automation lab" or "phase 3 broke,
-   here's the error." No special syntax needed — you already did this today.
+   here's the error." No special syntax needed.
 3. Claude reads relevant files *before* touching anything (this project's `CLAUDE.md` requires
    it — every session reads the lab's own `README.md` first).
 4. For anything risky — pushing to GitHub, deleting files, changing shared config — it stops and
-   asks first. You saw this today with the git push. That's deliberate, not a limitation.
+   asks first. That's deliberate, not a limitation.
 5. When you're done, just close the terminal. Nothing is lost — the files on disk are the only
    thing that matters, and those are saved as you go.
 
@@ -73,8 +70,8 @@ little context goes a long way:
 | "make it better" | "the docs feel too dense for a first-timer, simplify section 2" |
 | "do the thing" | "run rung 3 and explain what `return` did differently from rung 2's `print`" |
 
-You're already doing this well — today's session started with "help me work from phase 0" and
-that was enough context because the README made the rest obvious.
+Even something as short as "help me work from phase 0" is enough context when the README makes
+the rest obvious — you don't need to over-explain, just point at where you are.
 
 **When something goes wrong**, paste the actual error text rather than describing it from memory.
 The last line of a Python traceback almost always names the real problem (`ModuleNotFoundError`,

@@ -141,10 +141,25 @@ they don't replace understanding it.
 it doesn't fit the "cumulative phase" model `deploy_phase.py` assumes. Build Phase 6 by hand,
 same as before.
 
-**Resetting the lab to try again** — there's no `wipe_lab.py` yet (it's designed in
-`DESIGN-phase-deploy.md` but not built). For now, rebuilding means either destroying/recreating
-the EVE-NG topology, or manually removing the IS-IS process (`no router isis CORE`, `commit`) on
-each device before re-running from Phase 1.
+## Resetting the lab to try again
+
+`wipe_lab.py` resets a device to a clean base config in one atomic `commit replace` — no need to
+destroy/recreate the EVE-NG topology. It needs a `base/<device>.txt` file per device that
+**you build yourself** (mgmt IP, ssh, hostname — specific to your own EVE-NG setup, so none are
+provided pre-built or committed to git). Full instructions:
+[configs/IGP-Deep-Dive/base/README.md](../configs/IGP-Deep-Dive/base/README.md).
+
+**Test it on one device before trusting it on the whole lab** — a wrong mgmt interface in the
+base file can lock you out over SSH:
+```bash
+python3 wipe_lab.py --lab IGP-Deep-Dive --devices R1
+ssh admin@<R1-mgmt-ip>          # confirm you can still get in
+python3 wipe_lab.py --lab IGP-Deep-Dive       # then the rest of the lab
+```
+
+Once wiping works, the full practice loop becomes: `wipe → deploy phases 1..5 → verify each →
+wipe again tomorrow and rebuild from memory`. That loop, repeated, is what actually cements IS-IS
+in your head — the third rebuild is where it sticks.
 
 ---
 

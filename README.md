@@ -29,8 +29,8 @@ it. Track 2 of the [Learning Roadmap](../LEARNING-ROADMAP.md).
 
 | # | Phase | Needs routers? | Status |
 |---|-------|----------------|--------|
-| 0 | Environment: WSL2 + venv | No | ✅ done — venv verified, `netmiko 4.7.0` installed (2026-07-08) |
-| 1 | Python ladder, rungs 1–4 (`learn/`) | **No** | 🟡 in progress — rung 1 (`01_devices.py`) run and understood; rungs 2–4 next |
+| 0 | Environment: WSL2 + venv | No | ✅ ready below |
+| 1 | Python ladder, rungs 1–4 (`learn/`) | **No** | ✅ ready |
 | 2 | First SSH: rung 5 + `backup_configs.py` | Yes | ✅ ready |
 | 3 | Read → parse → decide: `check_bgp.py` | Yes | ✅ ready |
 | 4 | Same job, declarative: Ansible backup | Yes | ✅ ready |
@@ -51,11 +51,17 @@ Open a **WSL2 Ubuntu** terminal (not PowerShell — automation lives on Linux; s
 [Linux lab](../Labs/Linux-for-Network-Engineers/README.md) for why):
 
 ```bash
-cd "/mnt/g/Other computers/My Computer/Claude/Projects/Network-Engineering/Automation/python"
-python3 -m venv ~/venvs/netauto        # venv in Linux home (fast), code stays on G: (synced)
-source ~/venvs/netauto/bin/activate    # do this in every new terminal — prompt shows (netauto)
+git clone https://github.com/bosamart/network-automation-iosxr.git
+cd network-automation-iosxr/python
+python3 -m venv .venv                  # a private Python environment, local to this folder
+source .venv/bin/activate              # do this in every new terminal — prompt shows (.venv)
 pip install -r requirements.txt
 ```
+
+> **Tip if you're on WSL with the project synced from a cloud drive (Google Drive, OneDrive,
+> etc.):** put the venv in your Linux home directory instead of the synced folder — it's faster
+> and avoids the sync client fighting with Python's file locks: `python3 -m venv ~/venvs/netauto`,
+> then `source ~/venvs/netauto/bin/activate`. Code still lives in the synced folder either way.
 
 **Verify:** `python3 -c "import netmiko; print(netmiko.__version__)"` prints a version.
 **Can I explain it?** What is a venv and what breaks without one? Why does the prompt change?

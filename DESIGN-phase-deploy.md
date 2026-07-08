@@ -125,7 +125,8 @@ SSH in, run each `show`, assert the substrings. Shares a small `connect()` helpe
 
 ## Wipe / reset (`wipe_lab.py`)
 
-Rebuilding many times is a feature, not laziness — each rebuild is a rep. Two implementations:
+Status: **built** (Netmiko version). Rebuilding many times is a feature, not laziness — each
+rebuild is a rep. Two implementations:
 
 - **Netmiko version:** push a `base/<device>.txt` (hostname + mgmt IP + ssh only) with
   `commit replace` — XR replaces the entire running config with the candidate in one commit.
