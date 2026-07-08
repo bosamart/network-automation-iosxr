@@ -14,6 +14,13 @@
   gather_facts: false
   connection: network_cli
 
+  vars:
+    # lookup('pipe', ...) runs a shell command once on the control node (your
+    # WSL machine) and captures its output — the Ansible equivalent of Python's
+    # date.today().isoformat() in backup_configs.py. Defined once here so every
+    # device in this run writes to the same dated folder.
+    backup_date: "{{ lookup('pipe', 'date +%Y-%m-%d') }}"
+
   tasks:
     - name: Get running-config
       cisco.iosxr.iosxr_command:
@@ -23,7 +30,7 @@
 
     - name: Ensure backup directory exists
       ansible.builtin.file:
-        path: "{{ playbook_dir }}/../backups/{{ '%Y-%m-%d' | strftime }}"
+        path: "{{ playbook_dir }}/../backups/{{ backup_date }}"
         state: directory
       delegate_to: localhost
       run_once: true
@@ -31,5 +38,5 @@
     - name: Save config to file
       ansible.builtin.copy:
         content: "{{ run_cfg.stdout[0] }}"
-        dest: "{{ playbook_dir }}/../backups/{{ '%Y-%m-%d' | strftime }}/{{ inventory_hostname }}.cfg"
+        dest: "{{ playbook_dir }}/../backups/{{ backup_date }}/{{ inventory_hostname }}.cfg"
       delegate_to: localhost

@@ -5,7 +5,9 @@ device, `commit`, verify, then move to the next phase. First target: **IGP-Deep-
 tool-swappable — the inventory, split configs, and verify files stay identical whether the runner is
 Netmiko, NAPALM, or Ansible.
 
-Status: **design only — not built yet.**
+Status: **built** — `deploy_phase.py` + `verify_phase.py` exist under `python/`, with IGP-Deep-Dive
+Phase 1 configs/checks in place. Not yet run against real routers (waiting on EVE-NG mgmt
+reachability). The layout below reflects what was actually built, not the original sketch.
 
 ---
 
@@ -25,26 +27,31 @@ Automation just turns that structure into something a script can push.
 
 ```
 Automation/
-├── inventory/
-│   └── igp.yaml              # devices, mgmt IPs, creds
+├── python/
+│   ├── inventory.yaml            # devices, mgmt IPs, creds (gitignored; copy from .example)
+│   ├── deploy_phase.py           # the runner
+│   └── verify_phase.py           # the checker (sibling of check_bgp.py)
 ├── configs/
-│   └── IGP/
+│   └── IGP-Deep-Dive/            # folder name matches Labs/IGP-Deep-Dive exactly
 │       ├── R1/  phase1.txt phase2.txt phase3.txt phase4.txt phase5.txt
 │       ├── R2/  …
 │       ├── R3/  …
-│       └── R4/  …            # R4 has no phase4 (leaking is R2/R3 only) — that's expected
-├── verify/
-│   └── IGP/  phase1.yaml phase2.yaml …   # per-phase show commands + expected substrings
-├── deploy_phase.py          # the runner
-└── verify_phase.py          # the checker (sibling of check_bgp.py)
+│       └── R4/  …                # R4 has no phase4 (leaking is R2/R3 only) — that's expected
+└── verify/
+    └── IGP-Deep-Dive/  phase1.yaml phase2.yaml …   # per-phase show commands + expected substrings
 ```
+
+(The original sketch put `inventory/`, `deploy_phase.py`, `verify_phase.py` directly under
+`Automation/` and called the lab "IGP" — the actual build nests the scripts under `python/`
+alongside `backup_configs.py`/`check_bgp.py`, and uses `IGP-Deep-Dive` everywhere to match the
+`Labs/` folder name exactly, per this repo's naming rule.)
 
 ---
 
 ## Per-phase config artifacts — two options
 
 **Option A — pre-split (recommended for a learning repo).** Split each cumulative `configs/R1.txt`
-into `Automation/configs/IGP/R1/phaseN.txt`. Readable, diffable, and for IGP the deltas are exactly
+into `Automation/configs/IGP-Deep-Dive/R1/phaseN.txt`. Readable, diffable, and for IGP-Deep-Dive the deltas are exactly
 the README ► Configure blocks (copy-paste from work already done).
 
 **Option B — parse at runtime.** Keep the cumulative `configs/*.txt` as the single source of truth and
@@ -55,9 +62,10 @@ Start with A; move to B later if keeping two copies in sync becomes annoying.
 
 ---
 
-## Inventory (`inventory/igp.yaml`)
+## Inventory (`python/inventory.yaml`)
 
-The one environment-specific file.
+The one environment-specific file — shared with `backup_configs.py`/`check_bgp.py`, not a
+separate file per lab. Copy from `inventory.example.yaml`, fill in real mgmt IPs.
 
 ```yaml
 defaults:
@@ -65,29 +73,37 @@ defaults:
   username: admin
   password: admin
 devices:
-  R1: { host: 172.16.1.11 }  # EVE-NG mgmt IP (or console via terminal server)
-  R2: { host: 172.16.1.12 }
-  R3: { host: 172.16.1.13 }
-  R4: { host: 172.16.1.14 }
+  - name: R1
+    host: 172.16.1.11        # EVE-NG mgmt IP (or console via terminal server)
+  - name: R2
+    host: 172.16.1.12
+  - name: R3
+    host: 172.16.1.13
+  - name: R4
+    host: 172.16.1.14
 ```
 
 ---
 
-## Deploy runner (`deploy_phase.py --lab IGP --phase 2`)
+## Deploy runner (`deploy_phase.py --lab IGP-Deep-Dive --phase 2`)
 
-Netmiko flow:
+Netmiko flow (as built):
 
 1. Load inventory; for each device that has a `phaseN.txt`, open an SSH session.
-2. `send_config_set(lines)` — with `device_type="cisco_xr"`, Netmiko enters config mode, pushes the
-   block, and **issues `commit` automatically**. (The "paste ritual", done for you.)
-3. On failure, `rollback configuration last 1` so a bad phase never leaves a half-state.
-4. Print a per-device ✓/✗ summary.
+2. `send_config_set(lines, exit_config_mode=False)` pushes the block and stays in config mode —
+   nothing applies yet, this is still the candidate.
+3. The script then calls `conn.commit()` itself, explicitly — this is deliberate, not automatic,
+   so the script (and you, reading it) always knows exactly when the candidate became real.
+4. On failure, best-effort `clear configuration sessions` discards the leftover candidate so no
+   half-staged config haunts the router (not a `rollback` of an already-committed change — the
+   commit never happened).
+5. Print a per-device ✓/✗ summary.
 
 ---
 
-## Verify step (`verify_phase.py --lab IGP --phase 2`)
+## Verify step (`verify_phase.py --lab IGP-Deep-Dive --phase 2`)
 
-Reads `verify/IGP/phase2.yaml` — the programmatic version of each phase's "What to look for":
+Reads `verify/IGP-Deep-Dive/phase2.yaml` — the programmatic version of each phase's "What to look for":
 
 ```yaml
 R1:
@@ -125,8 +141,8 @@ memory`. The third rebuild is where it sticks.
 
 ```
 for p in 1 2 3 4 5; do
-  python deploy_phase.py --lab IGP --phase $p && \
-  python verify_phase.py --lab IGP --phase $p || break
+  python deploy_phase.py --lab IGP-Deep-Dive --phase $p && \
+  python verify_phase.py --lab IGP-Deep-Dive --phase $p || break
 done
 ```
 
@@ -162,7 +178,9 @@ changes.
 
 ## Next steps when ready
 
-- Confirm reachability (decision #1).
-- Split IGP configs into `Automation/configs/IGP/<device>/phaseN.txt`.
-- Build `deploy_phase.py` + `verify_phase.py` (Netmiko), reusing `check_bgp.py`'s connect helper.
-- Prove the loop on IGP, then generalise to BGP-Advanced and the rest.
+- **Confirm reachability (decision #1) — the one thing still open.** Everything else in this
+  design is already built for IGP-Deep-Dive Phase 1.
+- Run `deploy_phase.py --lab IGP-Deep-Dive --phase 1` against the real EVE-NG lab, then
+  `verify_phase.py` the same phase — this is the first real end-to-end test of the whole design.
+- Once IGP-Deep-Dive works, split phase configs for BGP-Advanced (and later labs) the same way —
+  the scripts need zero changes, only new files under `configs/<LAB>/` and `verify/<LAB>/`.
